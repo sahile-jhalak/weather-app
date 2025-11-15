@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>ClearSky — Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="Simple weather app using Open-Meteo API — current weather and 7-day forecast." />
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <h1>ClearSky</h1>
+      <form id="searchForm" class="search" autocomplete="off">
+        <input id="cityInput" type="search" placeholder="Search city (e.g., London)" aria-label="City name" />
+        <button type="submit" aria-label="Search">Search</button>
+      </form>
+    </header>
+
+    <section id="card" class="card hidden" aria-live="polite">
+      <div class="location">
+        <h2 id="place">—</h2>
+        <p id="time">—</p>
+      </div>
+
+      <div class="current">
+        <div class="temp">
+          <div id="tempVal" class="big">--°C</div>
+          <div id="desc">—</div>
+        </div>
+
+        <div class="details">
+          <div><strong>Wind</strong><span id="wind">—</span></div>
+          <div><strong>Pressure</strong><span id="pressure">—</span></div>
+          <div><strong>Humidity</strong><span id="humidity">—</span></div>
+        </div>
+      </div>
+
+      <hr/>
+
+      <div class="forecast" id="forecast"></div>
+    </section>
+
+    <div id="loading" class="status">Searching…</div>
+    <div id="error" class="status error hidden"></div>
+
+    <footer class="footer">
+      <small>Data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. No API key required.</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
